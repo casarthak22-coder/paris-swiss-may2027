@@ -889,6 +889,221 @@ table.sbb-ledger tbody tr:hover {
             .day-chapter .sbb-ledger td.col-mode { font-size:0.78rem; color:#64748B; }
             .day-chapter .sbb-ledger td.col-pass { margin-top:0.35rem; }
         }
+
+        /* === V3 MOBILE-APP EXPERIENCE (PHONES <= 768px) === */
+        html, body { overflow-x: hidden; }
+        section[id], .sheet[id], .day-chapter[id] { scroll-margin-top: 68px; }
+
+        .swipe-hint { display: none; font-size: 0.75rem; color: #90CDF4; font-weight: 600; margin-bottom: 0.5rem; }
+
+        .mobile-nav-bar { display: none; }
+        .day-drawer-backdrop { display: none; }
+        .day-drawer { display: none; }
+
+        @media (max-width: 768px) {
+            body { padding-bottom: 5.25rem; font-size: 15px; }
+            .top-rail-inner { padding: 0.55rem 0.9rem; }
+            .brand-mark { font-size: 0.86rem; }
+            .window-pill, .print-btn, .chapter-strip { display: none !important; }
+
+            .hero { min-height: 410px; }
+            .hero-content { padding: 2.5rem 1rem 1.75rem; }
+            .hero-kicker { font-size: 0.74rem; padding: 0.28rem 0.65rem; }
+            .hero h1 { font-size: 1.75rem; }
+            .hero-sub { font-size: 0.92rem; margin-bottom: 1.15rem; }
+            .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+            .hero-stats div strong { font-size: 0.86rem; }
+
+            .container { padding: 1rem 0.65rem 1.5rem; }
+            .sheet { padding: 1.15rem 0.95rem; margin-bottom: 1.25rem; border-radius: 10px; }
+            .day-chapter { margin-bottom: 1.5rem; border-radius: 10px; }
+            .day-header { padding: 1.2rem 0.95rem; }
+            .day-header h2 { font-size: 1.38rem; }
+            .day-metrics { grid-template-columns: 1fr; gap: 0.55rem; }
+            .day-chapter > .day-lead,
+            .day-chapter > .photo-grid,
+            .day-chapter > .map-bar,
+            .day-chapter > .table-wrap,
+            .day-chapter > .field-notes-grid,
+            .day-chapter > .journey-card {
+                margin-left: 0.95rem;
+                margin-right: 0.95rem;
+            }
+            .photo-card img, .photo-grid-2 .photo-card img, .photo-grid-4 .photo-card img { height: 210px; }
+            .map-chip { padding: 0.45rem 0.72rem; font-size: 0.8rem; }
+            .inline-map-btn { padding: 0.22rem 0.52rem; font-size: 0.75rem; }
+            .pack-list { grid-template-columns: 1fr; gap: 0.55rem; }
+            .pack-list input[type="checkbox"] { width: 19px; height: 19px; }
+            .charter-grid, .bases-grid, .science-grid, .toolkit-grid, .op-links-grid { grid-template-columns: 1fr; }
+            .swipe-hint { display: block; }
+            .schematic-box { padding: 1rem; }
+
+            /* Convert ALL tables (.sbb-ledger) to clean stacked cards on mobile */
+            .table-wrap { border: none; background: transparent; overflow-x: visible; margin: 0.85rem 0; }
+            table.sbb-ledger, table.sbb-ledger tbody, table.sbb-ledger tfoot, table.sbb-ledger tr, table.sbb-ledger td {
+                display: block;
+                width: 100%;
+            }
+            table.sbb-ledger thead { display: none; }
+            table.sbb-ledger tbody tr {
+                background: #FFFFFF;
+                border: 1px solid #D6E1E8;
+                border-radius: 10px;
+                padding: 0.75rem 0.85rem;
+                margin-bottom: 0.65rem;
+                box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+            }
+            table.sbb-ledger tbody tr:nth-child(even) { background: #FFFFFF; }
+            table.sbb-ledger tbody td {
+                border: none !important;
+                padding: 0.28rem 0 !important;
+                width: auto !important;
+                white-space: normal !important;
+                text-align: left !important;
+            }
+            table.sbb-ledger tbody td[data-label]::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.68rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                color: #64748B;
+                margin-bottom: 0.1rem;
+            }
+            .day-chapter table.sbb-ledger tbody td[data-label]::before { display: none; }
+            table.sbb-ledger tfoot tr {
+                background: var(--lake-teal-soft) !important;
+                border: 1.5px solid var(--lake-teal);
+                border-radius: 10px;
+                padding: 0.8rem 0.9rem;
+            }
+            table.sbb-ledger tfoot td {
+                padding: 0.2rem 0 !important;
+                text-align: left !important;
+            }
+
+            /* Floating Bottom Thumb Bar */
+            .mobile-nav-bar {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 300;
+                background: rgba(19, 34, 47, 0.97);
+                backdrop-filter: blur(12px);
+                border-top: 1px solid rgba(255,255,255,0.16);
+                padding: 0.35rem 0.25rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
+                box-shadow: 0 -6px 24px rgba(0,0,0,0.22);
+            }
+            .mnav-btn {
+                appearance: none;
+                border: none;
+                background: transparent;
+                color: rgba(255,255,255,0.88);
+                text-decoration: none;
+                font-family: inherit;
+                font-size: 0.69rem;
+                font-weight: 600;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 0.15rem;
+                padding: 0.32rem 0.15rem;
+                border-radius: 8px;
+                cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .mnav-btn:active, .mnav-btn.primary {
+                background: rgba(13, 92, 92, 0.9);
+                color: #FFFFFF;
+            }
+            .mnav-ico { font-size: 1.05rem; line-height: 1; }
+
+            /* 1-Tap Day Picker Bottom Sheet */
+            .day-drawer-backdrop {
+                display: none;
+                position: fixed;
+                inset: 0;
+                z-index: 400;
+                background: rgba(12, 22, 31, 0.62);
+                backdrop-filter: blur(2px);
+            }
+            .day-drawer-backdrop.open { display: block; }
+            .day-drawer {
+                display: block;
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 410;
+                background: #FFFFFF;
+                border-radius: 18px 18px 0 0;
+                max-height: 80vh;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+                box-shadow: 0 -10px 35px rgba(0,0,0,0.28);
+                transform: translateY(110%);
+                transition: transform 0.24s ease;
+            }
+            .day-drawer.open { transform: translateY(0); }
+            .drawer-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 0.85rem;
+                padding-bottom: 0.55rem;
+                border-bottom: 1px solid #E2E8F0;
+            }
+            .drawer-head strong { font-size: 1rem; color: var(--alpine-ink); }
+            .drawer-close {
+                border: 1px solid #CBD5E1;
+                background: #F8FAFC;
+                color: #334155;
+                font-size: 0.85rem;
+                font-weight: 700;
+                padding: 0.3rem 0.68rem;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+            .drawer-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.55rem;
+            }
+            .drawer-item {
+                display: block;
+                text-decoration: none;
+                background: #F5F8FA;
+                border: 1px solid #D6E1E8;
+                border-left: 3.5px solid var(--lake-teal);
+                border-radius: 8px;
+                padding: 0.58rem 0.68rem;
+                color: var(--alpine-ink);
+            }
+            .drawer-item:active { background: var(--lake-teal-soft); }
+            .drawer-item span {
+                display: block;
+                font-size: 0.69rem;
+                font-weight: 700;
+                color: var(--lake-teal-dark);
+            }
+            .drawer-item strong {
+                display: block;
+                font-size: 0.82rem;
+                line-height: 1.25;
+                margin-top: 0.1rem;
+            }
+        }
+
+        @media print {
+            .mobile-nav-bar, .day-drawer, .day-drawer-backdrop, .swipe-hint { display: none !important; }
+        }
+
 </style>
 </head>
 <body>
@@ -1040,6 +1255,7 @@ table.sbb-ledger tbody tr:hover {
         <div class="schematic-box">
             <h3>Your 10-Night Route at a Glance: Paris (2N) → Geneva/CERN → Montreux (2N) → Interlaken (4N) → Lucerne (2N) → Zurich Airport</h3>
             <p>You only move hotels 3 times across the entire trip — and you never carry suitcases on Disneyland Day or any mountain day.</p>
+            <div class="swipe-hint">← Swipe route map sideways on phone →</div>
             <svg viewBox="0 0 1160 225" width="100%" style="min-width:850px; display:block;" role="img" aria-label="Paris to Switzerland route and mountain height chart 10 to 22 May 2027">
                 <defs>
                     <linearGradient id="elevFill" x1="0" y1="0" x2="0" y2="1">
@@ -3535,6 +3751,39 @@ table.sbb-ledger tbody tr:hover {
 
 </main>
 
+
+<nav class="mobile-nav-bar" aria-label="Quick mobile navigation">
+    <button type="button" class="mnav-btn primary" onclick="toggleDayDrawer(true)"><span class="mnav-ico">📅</span><span>Days 1–11</span></button>
+    <a href="#flights" class="mnav-btn"><span class="mnav-ico">✈️</span><span>Flights</span></a>
+    <a href="#essentials" class="mnav-btn"><span class="mnav-ico">🌦️</span><span>Rules</span></a>
+    <a href="#budget" class="mnav-btn"><span class="mnav-ico">₹</span><span>Budget</span></a>
+    <a href="#practical" class="mnav-btn"><span class="mnav-ico">🆘</span><span>SOS</span></a>
+</nav>
+
+<div class="day-drawer-backdrop" id="day-drawer-backdrop" onclick="toggleDayDrawer(false)"></div>
+<aside class="day-drawer" id="day-drawer" aria-label="Jump to any day">
+    <div class="drawer-head">
+        <strong>Jump to Any Day (10–22 May 2027)</strong>
+        <button type="button" class="drawer-close" onclick="toggleDayDrawer(false)">Close ✕</button>
+    </div>
+    <div class="drawer-grid">
+        <a class="drawer-item" href="#day-01" onclick="toggleDayDrawer(false)"><span>D01 · Tue 11 May</span><strong>Paris &amp; Eiffel</strong></a>
+        <a class="drawer-item" href="#day-02" onclick="toggleDayDrawer(false)"><span>D02 · Wed 12 May</span><strong>Disneyland Paris</strong></a>
+        <a class="drawer-item" href="#day-03" onclick="toggleDayDrawer(false)"><span>D03 · Thu 13 May</span><strong>TGV, CERN &amp; Montreux</strong></a>
+        <a class="drawer-item" href="#day-04" onclick="toggleDayDrawer(false)"><span>D04 · Fri 14 May</span><strong>Zermatt &amp; Matterhorn</strong></a>
+        <a class="drawer-item" href="#day-05" onclick="toggleDayDrawer(false)"><span>D05 · Sat 15 May</span><strong>Chillon &amp; GoldenPass</strong></a>
+        <a class="drawer-item" href="#day-06" onclick="toggleDayDrawer(false)"><span>D06 · Sun 16 May</span><strong>Waterfalls &amp; Mürren</strong></a>
+        <a class="drawer-item" href="#day-07" onclick="toggleDayDrawer(false)"><span>D07 · Mon 17 May</span><strong>Blue Lake &amp; Brienz</strong></a>
+        <a class="drawer-item" href="#day-08" onclick="toggleDayDrawer(false)"><span>D08 · Tue 18 May</span><strong>Jungfraujoch Snow</strong></a>
+        <a class="drawer-item" href="#day-09" onclick="toggleDayDrawer(false)"><span>D09 · Wed 19 May</span><strong>Lucerne &amp; Mt. Rigi</strong></a>
+        <a class="drawer-item" href="#day-10" onclick="toggleDayDrawer(false)"><span>D10 · Thu 20 May</span><strong>Mount Titlis Peak</strong></a>
+        <a class="drawer-item" href="#day-11" onclick="toggleDayDrawer(false)"><span>D11 · Fri 21 May</span><strong>Rhine Falls &amp; Flight</strong></a>
+        <a class="drawer-item" href="#bases" onclick="toggleDayDrawer(false)"><span>4 Apartments</span><strong>Paris + Swiss Stays</strong></a>
+        <a class="drawer-item" href="#swaps" onclick="toggleDayDrawer(false)"><span>Backup Plans</span><strong>Rain &amp; Cloud Swaps</strong></a>
+        <a class="drawer-item" href="#booking" onclick="toggleDayDrawer(false)"><span>Checklist</span><strong>Official Booking Links</strong></a>
+    </div>
+</aside>
+
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <div class="lightbox-inner">
         <img id="lightbox-img" src="" alt="">
@@ -3572,6 +3821,32 @@ document.addEventListener('keydown', function(e) {
         });
     });
 })();
+
+function toggleDayDrawer(open) {
+    var d = document.getElementById('day-drawer');
+    var b = document.getElementById('day-drawer-backdrop');
+    if (!d || !b) return;
+    d.classList.toggle('open', !!open);
+    b.classList.toggle('open', !!open);
+}
+
+// Auto-label all non-day-chapter tables for clean mobile cards
+(function() {
+    document.querySelectorAll('table.sbb-ledger').forEach(function(tbl) {
+        if (tbl.closest('.day-chapter')) return;
+        var headers = Array.from(tbl.querySelectorAll('thead th')).map(function(th) {
+            return th.textContent.trim();
+        });
+        tbl.querySelectorAll('tbody tr').forEach(function(tr) {
+            var cells = tr.querySelectorAll('td');
+            cells.forEach(function(td, idx) {
+                if (td.hasAttribute('colspan')) return;
+                if (headers[idx]) td.setAttribute('data-label', headers[idx]);
+            });
+        });
+    });
+})();
+
 </script>
 </body>
 </html>
