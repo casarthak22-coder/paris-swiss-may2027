@@ -972,7 +972,7 @@ table.sbb-ledger tbody tr:hover {
                 color: #64748B;
                 margin-bottom: 0.1rem;
             }
-            .day-chapter table.sbb-ledger tbody td[data-label]::before { display: none; }
+            .day-chapter > .table-wrap table.sbb-ledger tbody td[data-label]::before { display: none; }
             table.sbb-ledger tfoot tr {
                 background: var(--lake-teal-soft) !important;
                 border: 1.5px solid var(--lake-teal);
@@ -1805,6 +1805,54 @@ table.sbb-ledger tbody tr:hover {
                     <div class="j-step"><div class="j-num">6</div><div class="j-txt"><strong>17:45–20:15 Lavaux!</strong>12-min train to Rivaz / St-Saphorin vineyards in golden hour!</div></div>
                 </div>
             </div>
+
+            <div class="journey-card" style="background:#F0F7FA; border:1.5px solid #0D5C5C; border-style:solid;">
+                <h4 style="color:#083F3F; margin-bottom:0.65rem;"><span>⚛️ CERN (Large Hadron Collider) Step-by-Step Playbook — Don't Miss a Thing!</span><span style="font-size:0.75rem; color:#0D5C5C; font-weight:700;">Fri 14 May • 10:25–15:00</span></h4>
+                <div class="table-wrap" style="margin:0.5rem 0 0.85rem;">
+                    <table class="sbb-ledger">
+                        <thead>
+                            <tr>
+                                <th>CERN Experience</th>
+                                <th>Your Chance</th>
+                                <th>How to Guarantee / Maximize It</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>CERN Science Gateway</strong><div class="sub-note">All 3 huge exhibition halls (Discover CERN, Our Universe, Quantum World), real LHC magnets/detectors, live science shows, Big Bang Café &amp; shop</div></td>
+                                <td><span class="cov-pill cov-free">~99–100% Guaranteed</span></td>
+                                <td>Open Tue–Sun 09:00–17:00 (<strong>100% FREE</strong>). Pre-register 6 free General Admission passes online at <strong>visit.cern</strong> ~30 days ahead (mid-April 2027) for 10:00–11:00 entry!</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Scientist-Led Guided Tour</strong><div class="sub-note">Real facilities: <strong>ATLAS Visitor/Control Centre</strong> &amp; <strong>1957 Synchrocyclotron</strong> (~90 min)</div></td>
+                                <td><span class="cov-pill cov-disc">~35–50% Chance</span><div class="sub-note">(vs. ~10% average!)</div></td>
+                                <td><strong>Cannot book online!</strong> On-site ONLY via <strong>CERN-Visitors Wi-Fi</strong> strictly <strong>2 hours before each tour</strong> (12:30 tour drops at <strong>10:30:00</strong>, 13:00 at <strong>11:00:00</strong>, 13:30 at <strong>11:30:00</strong>). Arriving at 10:25 gives 3–4 shots!</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Underground 27 km LHC Tunnel</strong></td>
+                                <td><span class="cov-pill cov-neutral">Not Public</span></td>
+                                <td>Standard public tours visit surface control/visitor centres (ATLAS &amp; Synchrocyclotron) plus real full-scale LHC hardware inside Science Gateway.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="journey-steps" style="margin-bottom:0.8rem;">
+                    <div class="j-step"><div class="j-num">1</div><div class="j-txt"><strong>Mid-April 2027</strong>Pre-register 6 free general passes at visit.cern for Fri 14 May (10:00–11:00).</div></div>
+                    <div class="j-step"><div class="j-num">2</div><div class="j-txt"><strong>10:25 AM Wi-Fi First!</strong>Step off Tram 18 → connect to <strong>CERN-Visitors Wi-Fi</strong> &amp; open CERN web app immediately.</div></div>
+                    <div class="j-step"><div class="j-num">3</div><div class="j-txt"><strong>Exact :00 Drop + 1–2 Seats</strong>Set alarm 2 min before 10:30 / 11:00 / 11:30 drops — book <strong>only 1–2 adult seats</strong> (not 5–6!) so booking succeeds instantly!</div></div>
+                    <div class="j-step"><div class="j-num">4</div><div class="j-txt"><strong>Keep Passports Ready</strong>Carry original passports (already with you from TGV!) — checked at Guided Tour security.</div></div>
+                </div>
+
+                <div style="background:#FFFFFF; border:1px solid #C5D9E8; border-left:4px solid #0D5C5C; border-radius:8px; padding:0.75rem 0.9rem; font-size:0.84rem; color:#1E293B; line-height:1.5;">
+                    <strong>Taking Arya (Age 4) to CERN — Smooth Family Split Plan:</strong><br>
+                    • <strong>100% Allowed &amp; FREE in Science Gateway:</strong> Zero minimum age ban for the 3 exhibition halls, science shows, or Big Bang Café (flat, indoor, stroller-friendly with lifts; Lab Workshops are age 5+ so skip those; Guided Tour is 14+ with 1.5 km outdoor walk so skip taking Arya on the tour).<br>
+                    • <strong>10:25–12:00 (All 6 Together):</strong> Enjoy the glowing Quantum World games, interactive particle-smashing ball table &amp; visual live science show (smoke, sparks &amp; magnets — Arya will love it!).<br>
+                    • <strong>12:00–13:30 (Smart Split):</strong> Interested 1–2 adults take the 90-min <strong>ATLAS / Synchrocyclotron Guided Tour</strong> while the rest of the family &amp; Arya relax indoors at <strong>Big Bang Café</strong> (warm lunch, snacks &amp; play tables).<br>
+                    • <strong>13:30–15:00 (All 6 Reunite):</strong> Browse remaining exhibits &amp; pick a cool science souvenir for Arya at the CERN Shop before Tram 18 at 15:00!
+                </div>
+            </div>
+
 
             <div class="table-wrap">
                 <table class="sbb-ledger">
@@ -3837,7 +3885,7 @@ function toggleDayDrawer(open) {
 // Auto-label all non-day-chapter tables for clean mobile cards
 (function() {
     document.querySelectorAll('table.sbb-ledger').forEach(function(tbl) {
-        if (tbl.closest('.day-chapter')) return;
+        if (tbl.closest('.day-chapter') && !tbl.closest('.journey-card')) return;
         var headers = Array.from(tbl.querySelectorAll('thead th')).map(function(th) {
             return th.textContent.trim();
         });
